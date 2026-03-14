@@ -1,0 +1,102 @@
+[project]
+name = "fz-claw"
+version = "0.1.0"
+description = "Python implementation of exec tool inspired by OpenClaw"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "FZ-Claw Team"}
+]
+keywords = ["ai", "agent", "exec", "tool", "openclaw", "langchain"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "aiohttp>=3.9.0",
+    "typing_extensions>=4.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+    "black>=23.0.0",
+]
+langchain = [
+    "langchain-core>=0.1.0",
+    "langchain>=0.1.0",
+    "langchain-openai>=0.0.2",
+]
+adk = [
+    "google-adk>=0.1.0",
+]
+docker = [
+    "docker>=7.0.0",
+]
+pty = [
+    "ptyprocess>=0.7.0",
+]
+browser = [
+    "playwright>=1.40.0",
+]
+all = [
+    "fz-claw[dev,langchain,adk,docker,pty,browser]",
+]
+
+[project.urls]
+Homepage = "https://github.com/fz-claw/fz-claw"
+Repository = "https://github.com/fz-claw/fz-claw"
+Issues = "https://github.com/fz-claw/fz-claw/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501",  # line too long
+    "B008",  # do not perform function calls in argument defaults
+]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["fz_claw"]
